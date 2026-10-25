@@ -1,6 +1,6 @@
-import type { Language } from './language.ts';
+import type { LanguageId } from './language.ts';
 
-export const en: Language = {
+export const en = {
   appName: 'Cena',
   cancel: 'Cancel',
   confirmation: 'Confirmation',
@@ -37,20 +37,20 @@ export const en: Language = {
   pagination: {
     next: 'Next page',
     previous: 'Previous page',
-    page: (page) => `Page ${page}`,
+    page: (page: number): string => `Page ${page}`,
     emptyPage: 'Nothing on this page.',
     firstPage: 'Go to page 1',
   },
   recipe: {
-    count: (n) => `${n} Recipe${n === 1 ? '' : 's'}`,
+    count: (n: number): string => `${n} Recipe${n === 1 ? '' : 's'}`,
     newRecipe: 'New recipe',
     recipe: 'Recipe',
-    deleteTitle: (title) => `Delete "${title}"?`,
-    ratingCount: (n) => `${n} rating${n === 1 ? '' : 's'}`,
+    deleteTitle: (title: string): string => `Delete "${title}"?`,
+    ratingCount: (n: number): string => `${n} rating${n === 1 ? '' : 's'}`,
     noRating: 'Not rated yet',
     actions: 'Recipe actions',
-    cookedTimes: (n) => `${n}× cooked`,
-    tagsSelected: (n) => (n === 0 ? 'Tags' : `Tags (${n} selected)`),
+    cookedTimes: (n: number): string => `${n}× cooked`,
+    tagsSelected: (n: number): string => (n === 0 ? 'Tags' : `Tags (${n} selected)`),
     noTags: 'No tags yet.',
     aggregateRating: 'Foreign rating',
     aggregateRatingCount: 'Number of foreign ratings',
@@ -84,9 +84,9 @@ export const en: Language = {
       date: 'Date',
       time: 'Time',
       remove: 'Remove',
-      ingredient: (n) => `Ingredient ${n}`,
-      instruction: (n) => `Instruction ${n}`,
-      historyEntry: (n) => `Entry ${n}`,
+      ingredient: (n: number): string => `Ingredient ${n}`,
+      instruction: (n: number): string => `Instruction ${n}`,
+      historyEntry: (n: number): string => `Entry ${n}`,
       saved: 'Recipe saved',
       required: 'Required',
     },
@@ -99,11 +99,11 @@ export const en: Language = {
       urls: 'URLs',
     },
     ingredients: {
-      step: (step) => `Step ${step}`,
+      step: (step: number): string => `Step ${step}`,
       title: 'Ingredients',
     },
     instructions: 'Instructions',
-    lastCooked: (distance) => `Last cooked ${distance}.`,
+    lastCooked: (distance: string): string => `Last cooked ${distance}.`,
     lastCookedAt: 'Last cooked at',
     flagged: 'Flagged',
     flag: 'Flag',
@@ -154,7 +154,7 @@ export const en: Language = {
     de: 'German',
     en: 'English',
   },
-  notFound: (path) => `Nothing lives at ${path}.`,
+  notFound: (path: string): string => `Nothing lives at ${path}.`,
   loading: 'Loading…',
   leave: {
     title: 'Discard changes?',
@@ -175,8 +175,8 @@ export const en: Language = {
     wrongPassword: 'Wrong password.',
   },
   meta: {
-    id: 'en',
+    id: 'en' as LanguageId,
     name: 'English',
     bcp47: 'en-US',
   },
-} as const;
+};

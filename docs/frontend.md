@@ -97,9 +97,9 @@ Oat's elements: the edit view sets `<ot-taginput>`'s `value` only once `customEl
 ## i18n
 
 `ui/i18n.ts` holds the current language (`en` or `de`) in `localStorage` (`cena:language`), defaulting from `navigator.languages`,
-falling back to English. `t()` returns the dictionary (`i18n/en.ts`, `i18n/de.ts`, both of `i18n/language.ts`'s shape, with the same keys,
-tested). `setLanguage()` updates `<html lang>` and emits `LANGUAGE_CHANGE_EVENT`, which every `CeElement` follows. The pre-paint script in
-`index.html` sets `<html lang>` before any module runs. `ui/format.ts` formats dates, minutes and numbers in the current language's
+falling back to English. `t()` returns the dictionary (`i18n/en.ts`, `i18n/de.ts`, with the same keys, tested); `i18n/language.ts`
+derives the `Language` type from `en`, which `de` is checked against. `setLanguage()` updates `<html lang>` and emits
+`LANGUAGE_CHANGE_EVENT`, which every `CeElement` follows. The pre-paint script in `index.html` sets `<html lang>` before any module runs. `ui/format.ts` formats dates, minutes and numbers in the current language's
 `bcp47` locale. API error messages stay English and are shown as they are.
 
 ## Feature notes

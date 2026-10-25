@@ -179,4 +179,4 @@ export const de: Language = {
     name: 'Deutsch',
     bcp47: 'de-DE',
   },
-} as const;
+};
