@@ -54,6 +54,31 @@ A thumbnail upload is up to 10 MiB, so allow that body size (nginx: `client_max_
 Cena serves everything itself now, `/thumbnails/*` included. The old nginx `location` blocks for `/assets`, `/sw.js`, `/thumbnails` and
 `/favicon.ico`, and its `auth_basic`, can go; a single `location / { proxy_pass http://127.0.0.1:8000/; }` remains.
 
+## Container image
+
+Each deploying push to `main` also publishes `ghcr.io/dhardtke/cena:<version>`, `:<sha>` and `:latest`. `<version>` is the UTC
+build date and the workflow's run number, such as `2026.11.28.42`: it only ever grows, so Renovate in the server repository can tell a
+newer image from an older one. It is separated by dots only, because Renovate treats anything after a `-` as a variant name and never
+updates across variants. The `image` job copies the `check` job's `cena.js` onto `oven/bun:<version>-distroless` (`deploy/Dockerfile`),
+with the Bun version taken from the build's `bun-version`. Nothing is compiled again, and the image has no shell or package manager. It
+runs as uid 65532 and keeps the database at `/data/cena.sqlite` and the thumbnails in `/data/thumbnails`, so mount a directory that uid
+can write. On NixOS:
+
+```nix
+virtualisation.oci-containers.containers.cena = {
+  image = "ghcr.io/dhardtke/cena:<version>@sha256:<digest>";
+  volumes = [ "/var/lib/cena:/data" ];             # chown 65532:65532
+  environment.PORT = "8000";
+  environmentFiles = [ "/run/secrets/cena-env" ];  # CENA_PASSWORD_HASH=<hash>, unquoted
+  extraOptions = [ "--network=host" ];
+};
+```
+
+Use host networking: the login throttle trusts `X-Forwarded-For` only from loopback (see "Reverse proxy" above), and behind a bridge
+network the proxy connects from the bridge's address instead. `HOST` keeps its default `127.0.0.1`, so only the proxy reaches Cena.
+Podman passes an environment file through literally, so the hash takes no quotes, unlike `cena.env` under systemd. A manual run on
+`main` (_Actions → CI → Run workflow_) always publishes the image, and deploys like a force push.
+
 The rest of this document covers this repository's own server.
 
 ## How a deploy works
