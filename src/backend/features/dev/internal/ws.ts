@@ -3,13 +3,13 @@ import { attach, detach } from './hub.ts';
 
 export function devWebSocket(webRoot: string): WebSocketHandler<undefined> {
   return {
-    open: (ws) => {
+    open: (ws): void => {
       attach(ws, webRoot);
     },
-    close: (ws) => {
+    close: (ws): void => {
       detach(ws);
     },
-    message: () => {
+    message: (): void => {
       // Required by the type; the browser only listens, it never sends.
     },
   };
