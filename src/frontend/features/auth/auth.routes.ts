@@ -4,7 +4,7 @@ export const authRoutes: RouteDef[] = [
   {
     pattern: /^\/login\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { CeLoginComponent } = await import('./ce-login.component.ts');
       return new CeLoginComponent();
     },

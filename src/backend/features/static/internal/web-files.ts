@@ -73,7 +73,7 @@ class DiskWebFiles implements WebFiles {
       return file;
     };
     return {
-      tags: async () => {
+      tags: async (): Promise<Record<string, string>> => {
         const entries = await Array.fromAsync(new Bun.Glob('**/*.{ts,css}').scan({ cwd: FRONTEND_DIR }));
         // Glob yields `ui\app.css` on Windows.
         const urls = [...entries.map((entry) => `/${entry.replaceAll('\\', '/')}`).filter(isVersioned), ...vendorUrls()];

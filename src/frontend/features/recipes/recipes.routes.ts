@@ -4,7 +4,7 @@ export const recipesRoutes: RouteDef[] = [
   {
     pattern: /^\/$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { CeRecipeListComponent } = await import('./ce-recipe-list.component.ts');
       return new CeRecipeListComponent();
     },
@@ -14,7 +14,7 @@ export const recipesRoutes: RouteDef[] = [
   {
     pattern: /^\/recipes\/new\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { CeRecipeEditComponent } = await import('./ce-recipe-edit.component.ts');
       return new CeRecipeEditComponent();
     },
@@ -24,7 +24,7 @@ export const recipesRoutes: RouteDef[] = [
   {
     pattern: /^\/recipes\/import\/?$/,
     keys: [],
-    view: async () => {
+    view: async (): Promise<Element> => {
       const { CeRecipeImportComponent } = await import('./ce-recipe-import.component.ts');
       return new CeRecipeImportComponent();
     },
@@ -34,7 +34,7 @@ export const recipesRoutes: RouteDef[] = [
   {
     pattern: /^\/recipes\/(\d+)\/edit\/?$/,
     keys: ['id'],
-    view: async ({ id }) => {
+    view: async ({ id }): Promise<Element> => {
       const { CeRecipeEditComponent } = await import('./ce-recipe-edit.component.ts');
       const view = new CeRecipeEditComponent();
       view.setAttribute('recipe-id', id ?? '');
@@ -47,7 +47,7 @@ export const recipesRoutes: RouteDef[] = [
   {
     pattern: /^\/recipes\/(\d+)\/?$/,
     keys: ['id'],
-    view: async ({ id }) => {
+    view: async ({ id }): Promise<Element> => {
       const { CeRecipeDetailComponent } = await import('./ce-recipe-detail.component.ts');
       const view = new CeRecipeDetailComponent();
       view.setAttribute('recipe-id', id ?? '');
