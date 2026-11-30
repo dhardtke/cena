@@ -23,13 +23,13 @@
     "typecheck": "bun check"
   },
   "dependencies": {
-    "@knadh/oat": "1.0.0"
+    "@knadh/oat": "1.1.0"
   },
   "devDependencies": {
-    "@types/bun": "1.4.3",
+    "@types/bun": "1.4.4",
     "happy-dom": "21.0.4",
-    "oxlint": "1.89.0",
-    "oxlint-tsgolint": "7.0.2004",
+    "oxlint": "1.94.0",
+    "oxlint-tsgolint": "7.0.2008",
     "peggy": "5.1.1",
     "typescript": "7.0.2"
   },
