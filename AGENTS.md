@@ -51,7 +51,7 @@ it carries, so an old path in one is a record, not a bug.
   English and German
 - `src/shared/` — types-only wire contract (DTOs, flavored ids and dates) both halves import
 - `src/scripts/` — the `migrate`, `seed`, `build`, `build-ingredient-parser`, `hash-password` and `screenshots` entry points
-- `deploy/` — the deploy script, the systemd user unit and the runner's sudoers rule
+- `deploy/` — the `Dockerfile` for the container image
 
 Tests sit beside the module they exercise. `bun run lint` enforces the import boundaries.
 
@@ -61,7 +61,7 @@ Details live in `docs/`:
 - `docs/frontend.md` — features and facades, components, routing and the leave guard, i18n, import boundaries, theming, tests
 - `docs/checklists.md` — what adding an endpoint, a migration, a component or a page touches
 - `docs/coding-guidelines.md` — pinning, quote style, comments, American English, commits on `main`
-- `docs/deployment.md` — running a build, the environment, authentication, the CI workflow, the self-hosted runner, server setup
+- `docs/deployment.md` — running a build, the environment, authentication, the CI workflow, the container image
 - `docs/styling-guidelines.md` — Oat, no CSS in JavaScript, no font sizes
 
 That list is the only index in the repository: a document added to `docs/` is added here in the same commit.

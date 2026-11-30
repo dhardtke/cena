@@ -87,7 +87,7 @@ exposing it.
 
 ## Documentation
 
-- [`docs/deployment.md`](docs/deployment.md) — building a single file, running it on a server, and the automatic deploys from `main`.
+- [`docs/deployment.md`](docs/deployment.md) — building a single file, running it on a server, and the container image published from `main`.
 - [`AGENTS.md`](AGENTS.md) — every script, including test, typecheck, lint and format, and an index of the rest of `docs/`.
 
 ## License

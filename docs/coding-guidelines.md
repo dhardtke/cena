@@ -11,9 +11,9 @@ moves the action SHAs in `.github/workflows/` along with their version comments,
 that CI runs through `.bun-version`. It waits until an npm release is three days old and refreshes
 the lockfile's transitive dependencies weekly. `bun` and `@types/bun` arrive in one pull request,
 as do `oxlint` and `oxlint-tsgolint`, since each pair has to move together. Nothing automerges:
-merging to `main` deploys, so every upgrade is merged by hand once its `check` job is green.
-The `bun` pull request also moves the exact `engines.bun`, and the server follows on deploy (see
-"How a deploy works" in `docs/deployment.md`).
+merging to `main` publishes a new image, so every upgrade is merged by hand once its `check` job is green.
+The `bun` pull request also moves the exact `engines.bun`, and the image follows on publish (see
+"Container image" in `docs/deployment.md`).
 
 TypeScript and JavaScript use single quotes, CSS double; `bun run fmt` enforces both.
 

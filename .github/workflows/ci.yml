@@ -79,19 +79,3 @@ jobs:
             --label org.opencontainers.image.version="$version" \
             -t "$IMAGE:$version" -t "$IMAGE:$GITHUB_SHA" -t "$IMAGE:latest" dist
           docker push --all-tags "$IMAGE"
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.check.outputs.deploy == 'true'
-    needs: check
-    runs-on: [self-hosted, cena-prod]
-    environment: production
-    concurrency:
-      group: production
-      cancel-in-progress: false
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: cena
-          path: dist
-      - shell: bash
-        run: tar -C dist -c cena.js cena.js.map bun-version | sudo -u cena /usr/local/bin/cena-deploy "$GITHUB_SHA"
