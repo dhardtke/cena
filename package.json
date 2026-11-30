@@ -28,8 +28,8 @@
   "devDependencies": {
     "@types/bun": "1.4.5",
     "happy-dom": "21.0.4",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2008",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "peggy": "5.1.1",
     "typescript": "7.0.2"
   },
