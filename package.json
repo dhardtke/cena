@@ -26,7 +26,7 @@
     "@knadh/oat": "1.1.0"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "happy-dom": "21.0.4",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
@@ -34,6 +34,6 @@
     "typescript": "7.0.2"
   },
   "engines": {
-    "bun": "1.4.5"
+    "bun": "1.5.0"
   }
 }
