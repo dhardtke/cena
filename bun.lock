@@ -5,7 +5,7 @@
     "": {
       "name": "cena",
       "dependencies": {
-        "@knadh/oat": "1.1.0",
+        "@knadh/oat": "1.1.1",
       },
       "devDependencies": {
         "@types/bun": "1.4.5",
@@ -18,7 +18,7 @@
     },
   },
   "packages": {
-    "@knadh/oat": ["@knadh/oat@1.1.0", "", {}, "sha512-6nYrV+a5qiLmcyUeQmvbs6xNECaqRI37x9Ds9K8SN5jgKvJxFL+AlZQDHLELtdtp1wD1pUul29XNv8GI69gzUw=="],
+    "@knadh/oat": ["@knadh/oat@1.1.1", "", {}, "sha512-BgGqZ3vst6jIcZyAkqM1H1mwdqlCVCtOI1R/d40Vq7XN3i2FB4isN34u4qbtZb+4Pen2UlL1PbPZ2uzOn7Bvyw=="],
 
     "@oxlint-tsgolint/darwin-arm64": ["@oxlint-tsgolint/darwin-arm64@7.1.2000", "", { "os": "darwin", "cpu": "arm64" }, "sha512-9HsBJhnfuM/om/Dv6Slh1YQI0zNQ5JWEMqyD3/FhhefyCJRgY6UM1mYy1yRU27nE14ZGtkEN3dA8aRSRjYcikw=="],
 
