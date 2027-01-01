@@ -10,11 +10,6 @@
     {
       "groupName": "bun",
       "matchPackageNames": ["bun", "@types/bun"]
-    },
-    {
-      "groupName": "oxlint",
-      "matchPackageNames": ["oxlint", "oxlint-tsgolint"],
-      "automerge": true
     }
   ]
 }

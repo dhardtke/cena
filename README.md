@@ -99,5 +99,4 @@ exposing it.
 - [Bun](https://bun.com/)
 - [Oat](https://oat.ink)
 - [Peggy](https://github.com/peggyjs/peggy)
-- [Oxlint](https://oxc.rs/docs/guide/usage/linter)
 - [Nextcloud Cookbook](https://github.com/nextcloud/cookbook)
