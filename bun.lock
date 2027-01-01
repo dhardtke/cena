@@ -5,7 +5,7 @@
     "": {
       "name": "cena",
       "dependencies": {
-        "@knadh/oat": "1.1.0",
+        "@knadh/oat": "1.1.1",
       },
       "devDependencies": {
         "@types/bun": "1.5.0",
@@ -16,7 +16,7 @@
     },
   },
   "packages": {
-    "@knadh/oat": ["@knadh/oat@1.1.0", "", {}, "sha512-6nYrV+a5qiLmcyUeQmvbs6xNECaqRI37x9Ds9K8SN5jgKvJxFL+AlZQDHLELtdtp1wD1pUul29XNv8GI69gzUw=="],
+    "@knadh/oat": ["@knadh/oat@1.1.1", "", {}, "sha512-BgGqZ3vst6jIcZyAkqM1H1mwdqlCVCtOI1R/d40Vq7XN3i2FB4isN34u4qbtZb+4Pen2UlL1PbPZ2uzOn7Bvyw=="],
 
     "@peggyjs/from-mem": ["@peggyjs/from-mem@4.0.0", "", { "dependencies": { "semver": "~7.8.5" } }, "sha512-JrTyhN5Vo2K3Ktz+bTTpt7ueL6PRG/11xhW7BdSK2TaJIbxSJpRk10TLn+4eBPQUCtrkQeYAg0MlVrc9QZMFEg=="],
 
